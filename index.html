@@ -9,30 +9,34 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d281c}}
 :root[data-theme="dark"]{--bg:#1d281c}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--bg)}
-:root{--W:min(100vw,460px);--s:calc(var(--W)/460);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;background:var(--bg);overscroll-behavior:none}
+:root{--W:min(100vw,460px);--s:calc(min(var(--W),100svh*.561)/460);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{font-family:Outfit,sans-serif;color:var(--navy);overflow:hidden}
-main{height:100%;overflow-y:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+main{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;overflow-y:hidden;overscroll-behavior:contain;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 body.open main{overflow-y:auto}
-.sec{height:100svh;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;display:flex;justify-content:center}
+.sec{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;display:flex;justify-content:center}
 .bg{position:absolute;inset:0;background-size:cover;background-position:center}
-#bgfix{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;background-color:#bcd4e6}
-main{position:relative;z-index:1}
+#bgfix{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:0;background-size:cover;background-position:center;background-color:#bcd4e6}
+main{z-index:1}
 main .bg{display:none}
 .st{position:relative;width:var(--W);height:100%}
 .box{position:absolute;left:0;top:50%;width:100%;aspect-ratio:924/1302;transform:translateY(-50%)}
 .a,.t{position:absolute;opacity:0;transform-origin:50% 100%;transform:perspective(800px) translate(var(--fx,0),var(--fy,calc(var(--s)*22))) rotateX(var(--rx,-50deg)) rotate(var(--r,0deg)) scale(calc(var(--sx,1)*var(--fs,.94)),var(--fs,.94));transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,1.15,.3,1);transition-delay:calc(var(--d,0)*.3s)}
 
-main .st{transform:perspective(1000px) rotateX(calc(var(--p,0)*-14deg)) scale(calc(1 - var(--q,0)*.1));opacity:calc(1 - var(--q,0)*.7)}
-img.a,.a>img{filter:drop-shadow(0 calc(var(--s)*6) calc(var(--s)*7) rgba(30,30,60,.28))}
-.sway{transform-origin:50% 90%}
+
+img.sway,img.a[data-s=groom],img.a[data-s=bride]{filter:drop-shadow(0 calc(var(--s)*5) calc(var(--s)*6) rgba(30,30,60,.25))}
+.sway{transform-origin:50% 90%;will-change:transform}
 .sec.in .sway{animation:sw 4s ease-in-out infinite alternate}
 .a.sweepL{clip-path:inset(0 0 0 100%);transition:opacity .4s ease,clip-path 2.2s cubic-bezier(.3,.6,.2,1),transform 2.2s cubic-bezier(.3,.6,.2,1);transition-delay:calc(var(--d,0)*.3s)}
 .sec.in .a.sweepL{clip-path:inset(0)}
 .cal .d svg{transform-origin:50% 55%}
 .sec.in .cal .d svg{animation:beat 1.4s ease-in-out infinite;fill:rgba(220,50,50,.12)}
 @keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.22)}28%{transform:scale(1)}42%{transform:scale(1.14)}56%{transform:scale(1)}}
+.pal{display:grid;grid-template-columns:repeat(2,calc(var(--s)*108));gap:calc(var(--s)*16);margin-top:calc(var(--s)*6)}
+.pal i{width:calc(var(--s)*108);height:calc(var(--s)*108);border-radius:50%;display:flex;align-items:center;justify-content:center;font:normal 500 calc(var(--s)*15) Outfit,sans-serif;text-align:center;line-height:1.15;box-shadow:0 3px 8px #0002}
+.wishbtn.ring{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(168,88,111,.45)}70%,100%{box-shadow:0 0 0 calc(var(--s)*12) rgba(168,88,111,0)}}
 @keyframes sw{to{translate:0 calc(var(--s)*-5);rotate:2deg}}
 .sec.in .a,.sec.in .t{opacity:1;transform:perspective(800px) translate(0,0) rotateX(0deg) rotate(var(--r,0deg)) scale(var(--sx,1),1)}
 .t{position:relative}
@@ -48,7 +52,7 @@ img.a,.a>img{filter:drop-shadow(0 calc(var(--s)*6) calc(var(--s)*7) rgba(30,30,6
 .bk.m{background:var(--mauve);padding:calc(var(--s)*5) calc(var(--s)*16);border-radius:calc(var(--s)*6);font-size:calc(var(--s)*12)}
 .big{font-weight:700;color:var(--blue);font-size:calc(var(--s)*20)}
 /* cover */
-#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;transition:opacity .7s ease 1.9s,visibility 0s 2.6s}
+#cover{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:50;display:flex;justify-content:center;transition:opacity .7s ease 1.9s,visibility 0s 2.6s}
 #cover .bg{background-image:var(--forest)}
 #cover .env{position:absolute;left:10%;top:50%;margin-top:-38.8%;width:80%;perspective:900px;transition:transform .9s cubic-bezier(.5,0,.3,1) 1.2s,opacity .7s ease 1.3s}
 #cover .flapw{position:absolute;inset:0;transform-origin:44.3% 8.4%;transform:rotate(-10.5deg) rotateX(0deg) rotate(10.5deg);transition:transform 1.1s cubic-bezier(.45,0,.2,1) .35s}
@@ -71,8 +75,8 @@ img.a,.a>img{filter:drop-shadow(0 calc(var(--s)*6) calc(var(--s)*7) rgba(30,30,6
 .cal span{height:calc(var(--s)*32);display:flex;align-items:center;justify-content:center;position:relative}
 .cal .d{color:var(--blue);font-weight:700}
 .cal .d svg{position:absolute;width:calc(var(--s)*50);height:calc(var(--s)*46);fill:none;stroke:#d33;stroke-width:1.2}
-.dots{display:flex;gap:calc(var(--s)*7);justify-content:center}
-.dots i{width:calc(var(--s)*52);height:calc(var(--s)*52);border-radius:50%;display:flex;align-items:center;justify-content:center;font:normal 400 calc(var(--s)*11) Outfit,sans-serif;line-height:1.1;text-align:center}
+.dots{display:flex;gap:calc(var(--s)*9);justify-content:center}
+.dots i{width:calc(var(--s)*60);height:calc(var(--s)*60);border-radius:50%;display:flex;align-items:center;justify-content:center;font:normal 400 calc(var(--s)*11) Outfit,sans-serif;line-height:1.1;text-align:center}
 .pol{background:#f4f2ee;padding:4% 4% 14%;box-shadow:0 4px 14px #0003}
 .pol img{aspect-ratio:4/5;object-fit:cover;object-position:top}
 #wl{position:fixed;inset:0;z-index:60;background:#faf5e6;color:var(--navy);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -117,12 +121,12 @@ img.a,.a>img{filter:drop-shadow(0 calc(var(--s)*6) calc(var(--s)*7) rgba(30,30,6
 
 <!-- 3 ayat -->
 <section class="sec"><div class="bg"></div><div class="st">
-<div style="position:absolute;left:3%;width:94%;top:50%;transform:translateY(-50%);aspect-ratio:.68"><img class="t" data-s="oval" alt="" style="width:100%;height:100%;object-fit:fill;--fs:.9" data-d="0">
-<div style="position:absolute;left:19%;right:19%;top:30%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--s)*5)">
-<div class="t" style="font-weight:700;color:var(--maroon);font-family:Lora,serif;font-size:calc(var(--s)*10.5);line-height:1.4" data-d="2">Allah Subhanahu wa Ta’ala berfirman,</div>
-<div class="t" dir="rtl" lang="ar" style="font:calc(var(--s)*15.5)/1.6 Amiri,serif;color:var(--maroon)" data-d="3">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</div>
-<div class="t" style="font-family:Lora,serif;font-size:calc(var(--s)*10);line-height:1.36;color:#3a2a2a" data-d="4">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.</div>
-<div class="t" style="font-weight:700;font-family:Lora,serif;color:var(--maroon);font-size:calc(var(--s)*10.5)" data-d="5">(QS. Ar Rum : 21)</div></div></div></div></section>
+<div style="position:absolute;left:3%;width:94%;top:50%;transform:translateY(-50%);aspect-ratio:.62"><img class="t" data-s="oval" alt="" style="width:100%;height:100%;object-fit:fill;--fs:.9" data-d="0">
+<div style="position:absolute;left:21%;right:21%;top:29%;bottom:13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--s)*5)" id="vbox">
+<div class="t" style="font-weight:700;color:var(--maroon);font-family:Lora,serif;font-size:calc(var(--s)*12);line-height:1.4" data-d="2">Allah Subhanahu wa Ta’ala berfirman,</div>
+<div class="t" dir="rtl" lang="ar" style="font:calc(var(--s)*18)/1.65 Amiri,serif;color:var(--maroon)" data-d="3">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</div>
+<div class="t" style="font-family:Lora,serif;font-size:calc(var(--s)*11.5);line-height:1.38;color:#3a2a2a" data-d="4">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.</div>
+<div class="t" style="font-weight:700;font-family:Lora,serif;color:var(--maroon);font-size:calc(var(--s)*12)" data-d="5">(QS. Ar Rum : 21)</div></div></div></div></section>
 
 <!-- 4 pria -->
 <section class="sec" id="g"><div class="bg"></div><div class="st">
@@ -159,19 +163,32 @@ img.a,.a>img{filter:drop-shadow(0 calc(var(--s)*6) calc(var(--s)*7) rgba(30,30,6
 <div class="t big" style="font-size:calc(var(--s)*28)" data-d="6">09.00 - 14.00 WIB</div></div></div></section>
 
 <!-- 7 lokasi -->
-<section class="sec"><div class="bg" data-bg="lake"></div><div class="st">
+<section class="sec"><div class="bg"></div><div class="st">
 <div class="fr a" style="--fs:.97"><img data-s="lace" alt=""></div>
 <img class="a" data-s="lilyc" alt="" style="right:2%;top:3%;width:30%;--fs:.8" data-d="6">
 <img class="a" data-s="lilyb" alt="" style="left:5%;bottom:5%;width:28%;--fs:.8" data-d="7">
-<div class="fc" style="inset:5% 4% 5%;gap:calc(var(--s)*6)">
+<div class="fc" style="inset:5% 4% 5%;gap:calc(var(--s)*7)">
 <div class="t sc" data-d="1">Lokasi</div>
-<img class="t" data-s="house" alt="" style="width:62%" data-d="2">
+<img class="t" data-s="house" alt="" style="width:54%" data-d="2">
 <div class="t nv" style="font-size:calc(var(--s)*26);line-height:1.05" data-d="3">Kediaman Ayah<br>mempelai wanita</div>
-<div class="t fs" style="font-size:calc(var(--s)*12.5)" data-d="4"><b>Kedai Wina / Noctur Mini Soccer</b><br>Gg. H. Makin, Sucikaler, Kec. Karangpawitan, Kabupaten Garut, Jawa Barat 44182, Indonesia</div>
-<div class="t" data-d="5" style="display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*12)"><a href="https://www.google.com/maps/search/?api=1&query=Kedai+Wina+Noctur+Mini+Soccer%2C+Gg.+H.+Makin%2C+Sucikaler%2C+Karangpawitan%2C+Garut%2C+Jawa+Barat+44182" target="_blank" rel="noopener" style="flex:none;width:calc(var(--s)*100)"><img data-s="qr" alt="QR lokasi acara" style="display:block;width:100%;height:auto;border-radius:calc(var(--s)*8);box-shadow:0 2px 8px #0002"></a><div style="display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*8);text-align:left"><span style="font-size:calc(var(--s)*11);line-height:1.3;max-width:calc(var(--s)*110)">Pindai kode QR atau ketuk tombol untuk membuka peta</span><a class="bk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kedai+Wina+Noctur+Mini+Soccer%2C+Gg.+H.+Makin%2C+Sucikaler%2C+Karangpawitan%2C+Garut%2C+Jawa+Barat+44182">GMAPS</a></div></div>
-<div class="t sc" style="margin-top:calc(var(--s)*14)" data-d="6">Dress Code</div>
-<div class="t fs" style="font-size:calc(var(--s)*12.5)" data-d="7">Kenakan busana yang membuat Anda nyaman dan percaya diri. Pilihan warna berikut dapat menjadi inspirasi.</div>
-<div class="t dots" data-d="8"><i style="background:#2b3550;color:#8a95b0">Navy</i><i style="background:#a9bedb;color:var(--blue)">Light Blue</i><i style="background:var(--mauve);color:#e9c3cf">Mauve</i><i style="background:#dca6b8;color:#8b4a60">Pink</i><i style="background:#efe0c0;color:#4a3b25">Beige</i></div>
+<a class="t" id="qrbox" href="https://www.google.com/maps/search/?api=1&query=Kedai+Wina+Noctur+Mini+Soccer%2C+Gg.+H.+Makin%2C+Sucikaler%2C+Karangpawitan%2C+Garut%2C+Jawa+Barat+44182" target="_blank" rel="noopener" data-d="4" style="width:min(100%,calc(var(--s)*210))"><img data-s="qr" alt="QR lokasi acara" style="display:block;width:100%;height:auto;border-radius:calc(var(--s)*10);box-shadow:0 2px 10px #0002"></a>
+<div class="t fs" style="font-size:calc(var(--s)*12.5)" data-d="5"><b>Kedai Wina / Noctur Mini Soccer</b><br>Gg. H. Makin, Sucikaler, Kec. Karangpawitan, Garut</div>
+<a class="t bk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kedai+Wina+Noctur+Mini+Soccer%2C+Gg.+H.+Makin%2C+Sucikaler%2C+Karangpawitan%2C+Garut%2C+Jawa+Barat+44182" data-d="6">GMAPS</a>
+</div></div></section>
+
+<!-- 7b dress code -->
+<section class="sec"><div class="bg"></div><div class="st">
+<div class="fr a" style="--fs:.97"><img data-s="lace" alt=""></div>
+<img class="a" data-s="lilyc" alt="" style="right:2%;top:3%;width:30%;--fs:.8" data-d="6">
+<img class="a" data-s="lilyb" alt="" style="left:5%;bottom:5%;width:28%;--fs:.8" data-d="7">
+<div class="fc" style="inset:5% 4% 5%;gap:calc(var(--s)*12)">
+<div class="t sc" style="font-size:calc(var(--s)*48)" data-d="1">Dress Code</div>
+<div class="t fs" style="font-size:calc(var(--s)*13.5)" data-d="2">Pilihan warna sebagai inspirasi busana Anda.</div>
+<div class="pal">
+<i class="t" data-d="3" style="background:#1f2e4b;color:#c9d1e2">Navy</i>
+<i class="t" data-d="4" style="background:#d4c189;color:#4a3d17">Gold</i>
+<i class="t" data-d="5" style="background:#8e9fbb;color:#142038">Dusty<br>Blue</i>
+<i class="t" data-d="6" style="background:#e6d7c4;color:#4a3b25">Beige</i></div>
 </div></div></section>
 
 <!-- 8 hadiah -->
@@ -200,7 +217,17 @@ img.a,.a>img{filter:drop-shadow(0 calc(var(--s)*6) calc(var(--s)*7) rgba(30,30,6
 <img class="a" data-s="hydp" alt="" style="left:44%;top:60%;width:23%;--fy:calc(var(--s)*70);--rx:0deg;--fs:.5" data-d="6">
 <img class="a" data-s="hydg" alt="" style="left:52%;top:57%;width:24%;--fy:calc(var(--s)*70);--rx:0deg;--fs:.5" data-d="7">
 <img class="a" data-s="hang" alt="" style="left:63%;top:73%;width:9%;--fy:calc(var(--s)*50);--rx:0deg;--fs:.6" data-d="8">
-<div class="a" style="left:0;right:0;top:86%;text-align:center;--fy:calc(var(--s)*20);--rx:0deg;--fs:1" data-d="9"><a href="#" class="bk wishbtn" style="background:var(--mauve);padding:calc(var(--s)*10) calc(var(--s)*26)">OUR WISHLIST</a></div>
+</div></div></section>
+<!-- 10 wishlist -->
+<section class="sec"><div class="bg"></div><div class="st">
+<div style="position:absolute;left:12%;width:76%;top:50%;transform:translateY(-50%);aspect-ratio:.74">
+<img class="t" data-s="oval" alt="" style="width:100%;height:100%;object-fit:fill;--fs:.9" data-d="0">
+<div style="position:absolute;left:19%;right:19%;top:30%;bottom:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--s)*10)">
+<div class="t sc" style="font-size:calc(var(--s)*46)" data-d="2">Wishlist</div>
+<div class="t" style="font:italic 400 calc(var(--s)*13)/1.5 Lora,serif;color:var(--maroon)" data-d="3">Daftar seserahan impian kami</div>
+<a href="#" class="t bk wishbtn ring" data-d="4" style="background:var(--mauve);padding:calc(var(--s)*10) calc(var(--s)*24);margin-top:calc(var(--s)*4)">LIHAT DAFTAR</a></div>
+<img class="a" data-s="hydp" alt="" style="left:66%;top:72%;width:30%;--fy:calc(var(--s)*40);--rx:0deg;--fs:.5" data-d="5">
+<img class="a" data-s="hydg" alt="" style="left:74%;top:66%;width:26%;--fy:calc(var(--s)*40);--rx:0deg;--fs:.5" data-d="6">
 </div></div></section>
 </main>
 <div id="wl" role="dialog" aria-modal="true" aria-label="Wishlist"><div class="in"><button class="x" id="wlx" aria-label="Tutup">×</button><h2>Our Wishlist</h2><p>Daftar ini hanya sebagai inspirasi, bukan kewajiban. Kehadiran dan doa restu Anda sudah lebih dari cukup bagi kami.</p><ol id="wll"></ol></div></div>
@@ -227,9 +254,7 @@ function open(){if(opened)return;opened=true;const c=document.getElementById('co
 setTimeout(()=>{document.body.classList.add('open');secs[0].classList.add('in')},1100)}
 document.getElementById('cover').addEventListener('click',open);
 // kedalaman: parallax latar + halaman miring saat digeser, bunga bergoyang pelan
-const mn=document.getElementById('m');let tk=0;
-function px(){tk=0;const h=innerHeight;secs.forEach(s=>{const p=Math.max(-1,Math.min(1,s.getBoundingClientRect().top/h));s.querySelector('.st').style.setProperty('--p',p);s.querySelector('.st').style.setProperty('--q',Math.abs(p));s.querySelector('.bg').style.setProperty('--p',p)})}
-mn.addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(px)},{passive:true});px();
+
 document.querySelectorAll('img.a').forEach(e=>{if(/^(lily|hyd|hang|calla|bfly)/.test(e.dataset.s)){e.classList.add('sway');e.style.animationDuration=(3.5+Math.random()*2.5)+'s';e.style.animationDelay=(-Math.random()*4)+'s'}});
 // wishlist seserahan: [nama, jumlah, varian, kode link Shopee]
 const WL=[['Mini Hotpot',1,'','9KjrxNPkoo'],['Blender dan Chopper',1,'','Lp3EBJ7FM'],['Wajan',1,'','3qOvOtv0wM'],['Teflon',1,'','2La7cjhW5F'],['Alat Masak 1',1,'','1gKQpNHSMq'],['Alat Masak 2',1,'','1gKQpRotvQ'],['Sendok dan Garpu',2,'','2BGhQaz9DG'],['Pisau',1,'','6fj6nCwYyZ'],['Piring',2,'','9pg8ZF8szV'],['Mangkok',2,'','20xHEhzez6'],['Gelas',1,'','8VAkyxSYJP'],['Panci',2,'','5q9znDsHKo'],['Mixer',1,'','3qOvQSnNxe'],['Rice Bucket',1,'','3LSepgF4HB'],['E Kettle',1,'','6fj6nv41HC'],['Rak Susun 1',1,'','50aspBcRf8'],['Rak Susun 2',1,'','1BOAGMFYPv'],['Talenan',2,'','40iLc66k2c'],['Cangkir',1,'','1gKQrSePxY'],['Penutup Makanan Tingkat',1,'','1LhaStJACS'],['Container',1,'','4B1lqDIgDu'],['Set Bumbu Dapur',2,'','3qOvRjU3Po'],['Toples',1,'','1gKQronkS8'],['Keset',1,'','2gCy3hDnHw'],['Bed Cover',1,'','3Vm53JmCQ4'],['Selimut',2,'','1LhaTNBJ8I'],['Sprei',4,'160 cm','60TQ21DAUx'],['Piyama',2,'XXL dan L','9AQRntrSD7'],['Meja Setrika',1,'','9AQRo34f3W'],['Vacuum Cleaner',1,'','qlJoToq80'],['Pel Lantai',1,'','8fUBD4DGei'],['Mukena',1,'','8pnbPX8wBE'],['Air Diffuser Humidifier',1,'','5AuJ19JpJ6'],['Jas Hujan',2,'XXL dan L','40iLehyDui'],['Karpet',1,'','gRtgenihg'],['Lunch Box',2,'','1qdsqUtgyg']];
