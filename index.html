@@ -22,6 +22,8 @@ main{z-index:1}
 main .bg{display:none}
 .st{position:relative;width:var(--W);height:100%}
 .box{position:absolute;left:0;top:50%;width:100%;aspect-ratio:924/1302;transform:translateY(-50%)}
+img.a{pointer-events:none}
+.t a,.t button,.wishbtn{position:relative;z-index:5}
 .a,.t{position:absolute;opacity:0;transform-origin:50% 100%;transform:perspective(800px) translate(var(--fx,0),var(--fy,calc(var(--s)*22))) rotateX(var(--rx,-50deg)) rotate(var(--r,0deg)) scale(calc(var(--sx,1)*var(--fs,.94)),var(--fs,.94));transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,1.15,.3,1);transition-delay:calc(var(--d,0)*.3s)}
 
 
@@ -44,6 +46,12 @@ img.sway,img.a[data-s=groom],img.a[data-s=bride]{filter:drop-shadow(0 calc(var(-
 #wlname{display:none;width:100%;border:1px solid #d9c9b6;border-radius:calc(var(--s)*8);padding:calc(var(--s)*10) calc(var(--s)*12);font:400 calc(var(--s)*14) Outfit,sans-serif;margin-bottom:calc(var(--s)*8);background:#fff;color:var(--navy)}
 #wlnote{min-height:calc(var(--s)*18);font-size:calc(var(--s)*12.5);color:var(--maroon);margin-bottom:calc(var(--s)*8)}
 #wl .addr{background:#fff;border:1px dashed #d9b3c0;border-radius:calc(var(--s)*10);padding:calc(var(--s)*12);margin-bottom:calc(var(--s)*14);display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*6);font-size:calc(var(--s)*12.5);line-height:1.45}
+#wl .how{background:#fff;border:1px solid #ecdfd0;border-radius:calc(var(--s)*10);padding:calc(var(--s)*12) calc(var(--s)*14);margin:0 0 calc(var(--s)*14);text-align:left;font-size:calc(var(--s)*13);line-height:1.45}
+#wl .how b{display:block;text-align:center;color:var(--mauve);font:400 calc(var(--s)*24)/1 Allura,cursive;margin-bottom:calc(var(--s)*8)}
+#wl .how ol{display:grid;gap:calc(var(--s)*6);counter-reset:h}
+#wl .how li{display:block;background:none;border:0;padding:0 0 0 calc(var(--s)*26);position:relative;counter-increment:h;font-size:calc(var(--s)*13)}
+#wl .how li::before{content:counter(h);position:absolute;left:0;top:calc(var(--s)*1);width:calc(var(--s)*18);height:calc(var(--s)*18);border-radius:50%;background:var(--mauve);color:#fff;font:700 calc(var(--s)*11)/calc(var(--s)*18) Outfit,sans-serif;text-align:center}
+#wl .how li strong{color:var(--maroon)}
 #wl .addr b{color:var(--mauve);font:400 calc(var(--s)*26)/1 Allura,cursive}
 .shl,.shr{width:50%;height:100%}
 .shl{float:left;shape-outside:polygon(0 0,8.1% 0%,6.4% 5%,5.0% 10%,4.0% 15%,3.4% 20%,3.1% 25%,3.2% 30%,3.7% 35%,4.5% 40%,5.8% 45%,7.4% 50%,9.4% 55%,11.8% 60%,14.8% 65%,18.3% 70%,22.3% 75%,27.1% 80%,32.7% 85%,39.4% 90%,47.7% 95%,58.3% 100%,0 100%)}
@@ -267,7 +275,8 @@ const WL_API='https://script.google.com/macros/s/AKfycbxiZGB6dQq2nJmOEwWd8BRnpnV
 let st={},qm={},mine=[],busy=false;try{mine=JSON.parse(localStorage.getItem('wl_mine')||'[]')}catch(e){}
 const saveMine=()=>{try{localStorage.setItem('wl_mine',JSON.stringify(mine))}catch(e){}};
 const gname=()=>{const g=document.getElementById('guest').textContent.trim();if(g&&g!=='Tamu Undangan')return g;try{const s=localStorage.getItem('wl_name');if(s&&!nin.value)nin.value=s}catch(e){}return(nin.value||'').trim()};
-if(WL_API){const p=w.querySelector('p');p.textContent='Pilih barang yang ingin Anda berikan, supaya tidak sama dengan tamu lain. Boleh dibatalkan kapan saja.';const g=document.getElementById('guest').textContent.trim();if(!g||g==='Tamu Undangan')nin.style.display='block'}
+if(WL_API){const p=w.querySelector('p');p.textContent='Pilih barang yang ingin Anda berikan, supaya tidak sama dengan tamu lain.';const g=document.getElementById('guest').textContent.trim();const anon=!g||g==='Tamu Undangan';if(anon)nin.style.display='block';
+const how=document.createElement('div');how.className='how';how.innerHTML='<b>Cara memilih</b><ol>'+(anon?'<li><strong>Tulis nama Anda</strong> di kolom di bawah kotak alamat.</li>':'')+'<li>Tekan <strong>Pilih</strong> pada barang yang ingin Anda berikan. Barang yang sudah dipilih tamu lain tidak bisa dipilih lagi.</li><li>Tekan <strong>Shopee</strong> untuk membelinya, lalu kirim ke <strong>alamat pengiriman</strong> di atas.</li><li>Salah pilih? Tekan <strong>Batalkan</strong> pada barang tersebut, kapan saja.</li></ol>';p.after(how)}
 function render(){ol.innerHTML='';WL.forEach((r,i)=>{const id=i+1,li=document.createElement('li'),n=document.createElement('em'),d=document.createElement('div'),bx=document.createElement('div'),s=document.createElement('small');
 const q=qm[id]||r[1],left=Math.max(0,q-(st[id]||0));n.textContent=id;d.textContent=r[0];
 s.textContent=[r[2],WL_API?(left>0?(q>1?'Tersisa '+left:'Tersedia'):'Sudah terpilih'):''].filter(Boolean).join(' \u00b7 ');if(s.textContent)d.appendChild(s);bx.className='wlb';
@@ -277,11 +286,11 @@ if(mine.includes(id)){b.textContent='Batalkan';b.onclick=()=>act('release',id)}e
 li.append(n,d,bx);ol.appendChild(li)})}
 async function call(opt){const r=await fetch(opt?WL_API:WL_API+'?action=list',opt);return r.json()}
 async function load(){if(!WL_API){render();return}note.textContent='Memuat daftar\u2026';try{const j=await call();st=j.taken||{};if(j.qty)qm=j.qty;note.textContent=''}catch(e){note.textContent='Belum bisa terhubung. Coba muat ulang halaman.'}render()}
-async function act(action,id){if(busy)return;const g=gname();if(action==='claim'&&!g){note.textContent='Tulis nama Anda dulu di kolom atas.';nin.focus();return}
+async function act(action,id){if(busy)return;const g=gname();if(action==='claim'&&!g){note.textContent='Tulis nama Anda dulu di kolom di atas daftar, lalu tekan Pilih lagi.';nin.focus();return}
 busy=true;note.textContent='Menyimpan\u2026';try{if(g){try{localStorage.setItem('wl_name',g)}catch(e){}}
 const j=await call({method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,id,guest:g||(mine.includes(id)?(localStorage.getItem('wl_name')||''):'')})});
 if(j.taken)st=j.taken;if(j.qty)qm=j.qty;
-if(j.ok){mine=action==='claim'?mine.concat(id):mine.filter(x=>x!==id);saveMine();note.textContent=action==='claim'?'Terima kasih! Barang ini sudah Anda pilih.':'Pilihan dibatalkan.'}
+if(j.ok){mine=action==='claim'?mine.concat(id):mine.filter(x=>x!==id);saveMine();note.textContent=action==='claim'?'Terima kasih! Barang ini sudah Anda pilih. Silakan beli lewat tombol Shopee dan kirim ke alamat di atas.':'Pilihan dibatalkan.'}
 else{if(j.full&&!mine.includes(id)){}note.textContent=j.msg||'Gagal menyimpan, coba lagi.'}}
 catch(e){note.textContent='Gagal terhubung, coba lagi.'}busy=false;render()}
 const show=v=>{w.classList.toggle('on',v);w.scrollTop=0;if(v)load()};
