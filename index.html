@@ -236,6 +236,7 @@
       #wl .pick {
         background: var(--blue);
       }
+      #wl .wlb .bk:disabled,
       #wl .pick:disabled {
         opacity: 0.45;
         cursor: default;
@@ -1358,8 +1359,10 @@
               top: 73%;
               width: 72%;
               text-align: center;
-              font-size: calc(var(--s) * 38);
-              line-height: 1.1;
+              font-family: Lora, serif;
+              font-weight: 700;
+              font-size: calc(var(--s) * 26);
+              line-height: 1.2;
             "
           >
             Tamu Undangan
@@ -2459,7 +2462,7 @@
           g.textContent = n;
           g.style.fontSize =
             "calc(var(--s)*" +
-            (n.length > 22 ? 24 : n.length > 14 ? 31 : 38) +
+            (n.length > 22 ? 18 : n.length > 14 ? 22 : 26) +
             ")";
         }
       })();
@@ -2647,7 +2650,7 @@
             (anon
               ? "<li><strong>Tulis nama Anda</strong> di kolom di bawah panduan ini. Gunakan nama yang sama setiap kali membuka undangan.</li>"
               : "") +
-            "<li>Tekan <strong>Pilih</strong> pada barang yang ingin Anda berikan. Barang yang sudah dipilih tamu lain tidak bisa dipilih lagi.</li><li>Tekan <strong>Shopee</strong> untuk membelinya, lalu kirim ke <strong>alamat pengiriman</strong> di atas.</li><li>Salah pilih? Tekan <strong>Batalkan</strong> pada barang tersebut, kapan saja, dari perangkat mana pun.</li></ol>";
+            "<li>Tekan <strong>Pilih</strong> pada barang yang ingin Anda berikan. Barang yang sudah dipilih tamu lain tidak bisa dipilih lagi.</li><li>Setelah memilih, tombol <strong>Shopee</strong> akan aktif—tekan untuk membelinya, lalu kirim ke <strong>alamat pengiriman</strong> di atas.</li><li>Salah pilih? Tekan <strong>Batalkan</strong> pada barang tersebut, kapan saja, dari perangkat mana pun.</li></ol>";
           w.querySelector(".addr").after(how);
           if (!anon) {
             const who = document.createElement("div");
@@ -2695,12 +2698,20 @@
               .join(" \u00b7 ");
             if (s.textContent) d.appendChild(s);
             bx.className = "wlb";
-            const a = document.createElement("a");
+            const canShop = !WL_API || (Boolean(gname()) && mine.includes(id));
+            let a;
+            if (canShop) {
+              a = document.createElement("a");
+              a.target = "_blank";
+              a.rel = "noopener";
+              a.href = r[3];
+            } else {
+              a = document.createElement("button");
+              a.type = "button";
+              a.disabled = true;
+            }
             a.className = "bk m";
             a.textContent = "Shopee";
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.href = r[3];
             bx.appendChild(a);
             if (WL_API) {
               const b = document.createElement("button");
