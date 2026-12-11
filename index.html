@@ -270,6 +270,26 @@
         padding: calc(var(--s) * 8) calc(var(--s) * 12);
         box-shadow: 0 4px 12px rgba(24, 34, 62, 0.12);
       }
+      #backtoast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+        transform: translate(-50%, 16px);
+        z-index: 90;
+        background: rgba(24, 34, 62, 0.9);
+        color: #fff8eb;
+        font: 500 13px Outfit, sans-serif;
+        padding: 10px 16px;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s, transform 0.25s;
+        white-space: nowrap;
+      }
+      #backtoast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
       #wl .addr {
         background: #fff;
         border: 1px dashed #d9b3c0;
@@ -2816,11 +2836,58 @@
           busy = false;
           render();
         }
-        const show = (v) => {
+        let armed = false,
+          toastTimer = 0;
+        const toast = document.createElement("div");
+        toast.id = "backtoast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        toast.textContent = "Tekan kembali sekali lagi untuk keluar";
+        document.body.appendChild(toast);
+        const armBase = () => {
+          if (armed) return;
+          armed = true;
+          try {
+            if (!history.state || !history.state.base) {
+              history.pushState({ base: true }, "", location.href);
+            }
+          } catch (e) {}
+        };
+        ["pointerdown", "keydown"].forEach((ev) =>
+          addEventListener(ev, armBase, { passive: true }),
+        );
+        const show = (v, fromPop) => {
+          if (v && !w.classList.contains("on")) {
+            armBase();
+            try {
+              history.pushState({ wl: true }, "", location.href);
+            } catch (e) {}
+          } else if (!v && w.classList.contains("on") && !fromPop) {
+            try {
+              if (history.state && history.state.wl) {
+                history.back();
+                return;
+              }
+            } catch (e) {}
+          }
           w.classList.toggle("on", v);
           w.scrollTop = 0;
           if (v) load();
         };
+        addEventListener("popstate", () => {
+          if (w.classList.contains("on")) {
+            show(false, true);
+            return;
+          }
+          if (armed) {
+            armed = false;
+            toast.classList.add("on");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+              toast.classList.remove("on");
+            }, 2500);
+          }
+        });
         document.querySelectorAll(".wishbtn").forEach((b) =>
           b.addEventListener("click", (e) => {
             e.preventDefault();
