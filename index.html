@@ -260,6 +260,16 @@
         color: var(--maroon);
         margin-bottom: calc(var(--s) * 8);
       }
+      #wlnote:not(:empty) {
+        position: sticky;
+        top: calc(var(--s) * 10);
+        z-index: 3;
+        background: #fff8eb;
+        border: 1px solid #e6d3bd;
+        border-radius: calc(var(--s) * 8);
+        padding: calc(var(--s) * 8) calc(var(--s) * 12);
+        box-shadow: 0 4px 12px rgba(24, 34, 62, 0.12);
+      }
       #wl .addr {
         background: #fff;
         border: 1px dashed #d9b3c0;
@@ -2569,13 +2579,13 @@
       const WL = [
         ["Mini Hotpot", 1, "", "https://s.shopee.co.id/9KjrxNPkoo"],
         ["Blender dan Chopper", 1, "", "https://s.shopee.co.id/Lp3EBJ7FM"],
-        ["Wajan", 1, "", "https://s.shopee.co.id/3qOvOtv0wM"],
-        ["Teflon", 1, "", "https://s.shopee.co.id/2La7cjhW5F"],
+        ["Wajan", 2, "", "https://s.shopee.co.id/3qOvOtv0wM"],
+        ["Teflon", 2, "", "https://s.shopee.co.id/2La7cjhW5F"],
         ["Alat Masak 1", 1, "", "https://s.shopee.co.id/1gKQpNHSMq"],
         ["Alat Masak 2", 1, "", "https://s.shopee.co.id/1gKQpRotvQ"],
         ["Sendok dan Garpu", 2, "", "https://s.shopee.co.id/2BGhQaz9DG"],
         ["Pisau", 1, "", "https://s.shopee.co.id/6fj6nCwYyZ"],
-        ["Piring", 2, "", "https://s.shopee.co.id/9pg8ZF8szV"],
+        ["Piring", 3, "", "https://s.shopee.co.id/9pg8ZF8szV"],
         ["Mangkok", 2, "", "https://s.shopee.co.id/20xHEhzez6"],
         ["Gelas", 1, "", "https://s.shopee.co.id/8VAkyxSYJP"],
         ["Panci", 2, "", "https://s.shopee.co.id/5q9znDsHKo"],
@@ -2585,24 +2595,23 @@
         ["Rak Susun 1", 1, "", "https://s.shopee.co.id/50aspBcRf8"],
         ["Rak Susun 2", 1, "", "https://s.shopee.co.id/1BOAGMFYPv"],
         ["Talenan", 2, "", "https://s.shopee.co.id/40iLc66k2c"],
-        ["Cangkir", 1, "", "https://s.shopee.co.id/1gKQrSePxY"],
         ["Penutup Makanan Tingkat", 1, "", "https://s.shopee.co.id/1LhaStJACS"],
         ["Container", 1, "", "https://s.shopee.co.id/4B1lqDIgDu"],
         ["Set Bumbu Dapur", 2, "", "https://s.shopee.co.id/3qOvRjU3Po"],
-        ["Toples", 1, "", "https://s.shopee.co.id/1gKQronkS8"],
+        ["Toples", 2, "", "https://s.shopee.co.id/1gKQronkS8"],
         ["Keset", 1, "", "https://s.shopee.co.id/2gCy3hDnHw"],
-        ["Bed Cover", 1, "", "https://s.shopee.co.id/3Vm53JmCQ4"],
-        ["Selimut", 2, "", "https://s.shopee.co.id/1LhaTNBJ8I"],
+        ["Bed Cover", 3, "", "https://s.shopee.co.id/3Vm53JmCQ4"],
+        ["Selimut", 3, "", "https://s.shopee.co.id/1LhaTNBJ8I"],
         ["Sprei", 4, "160 cm", "https://s.shopee.co.id/60TQ21DAUx"],
         ["Piyama 1", 1, "XXL", "https://s.shopee.co.id/9AQRntrSD7"],
         ["Piyama 2", 1, "L", "https://s.shopee.co.id/9AQRntrSD7"],
         ["Meja Setrika", 1, "", "https://s.shopee.co.id/9AQRo34f3W"],
         ["Vacuum Cleaner", 1, "", "https://s.shopee.co.id/qlJoToq80"],
         ["Pel Lantai", 1, "", "https://s.shopee.co.id/8fUBD4DGei"],
-        ["Mukena", 1, "", "https://s.shopee.co.id/8pnbPX8wBE"],
+        ["Mukena", 3, "", "https://s.shopee.co.id/8pnbPX8wBE"],
         ["Jas Hujan 1", 1, "XXL", "https://s.shopee.co.id/40iLehyDui"],
         ["Jas Hujan 2", 1, "L", "https://s.shopee.co.id/40iLehyDui"],
-        ["Karpet", 1, "", "https://s.shopee.co.id/gRtgenihg"],
+        ["Karpet", 3, "", "https://s.shopee.co.id/gRtgenihg"],
         ["Lunch Box", 2, "", "https://s.shopee.co.id/1qdsqUtgyg"],
         [
           "Kipan Angin",
@@ -2627,46 +2636,38 @@
           mine = [],
           busy = false;
         const saveMine = () => {};
-        const gname = () => {
-          const g = document.getElementById("guest").textContent.trim();
-          if (g && g !== "Tamu Undangan") return g;
-          try {
-            const s = localStorage.getItem("wl_name");
-            if (s && !nin.value) nin.value = s;
-          } catch (e) {}
-          return (nin.value || "").trim();
-        };
+        const urlGuest = document.getElementById("guest").textContent.trim();
+        const hasUrlGuest = urlGuest && urlGuest !== "Tamu Undangan";
+        try {
+          const s = localStorage.getItem("wl_name");
+          if (s) nin.value = s;
+          else if (hasUrlGuest) nin.value = urlGuest;
+        } catch (e) {
+          if (hasUrlGuest) nin.value = urlGuest;
+        }
+        const gname = () => (nin.value || "").trim();
         if (WL_API) {
           const p = w.querySelector("p");
           p.textContent =
             "Anda bebas memberi hadiah apa saja, tidak harus dari daftar ini. Cukup kirim ke alamat di bawah. Kalau ingin memberi sesuai daftar, silakan pilih barangnya supaya tidak sama dengan tamu lain.";
-          const g = document.getElementById("guest").textContent.trim();
-          const anon = !g || g === "Tamu Undangan";
-          if (anon) nin.style.display = "block";
+          nin.style.display = "block";
+          nin.placeholder = "Tulis atau ubah nama Anda";
           const how = document.createElement("div");
           how.className = "how";
           how.innerHTML =
-            "<b>Ingin memilih dari daftar?</b><ol>" +
-            (anon
-              ? "<li><strong>Tulis nama Anda</strong> di kolom di bawah panduan ini. Gunakan nama yang sama setiap kali membuka undangan.</li>"
-              : "") +
-            "<li>Tekan <strong>Pilih</strong> pada barang yang ingin Anda berikan. Barang yang sudah dipilih tamu lain tidak bisa dipilih lagi.</li><li>Setelah memilih, tombol <strong>Shopee</strong> akan aktif—tekan untuk membelinya, lalu kirim ke <strong>alamat pengiriman</strong> di atas.</li><li>Salah pilih? Tekan <strong>Batalkan</strong> pada barang tersebut, kapan saja, dari perangkat mana pun.</li></ol>";
+            "<b>Ingin memilih dari daftar?</b><ol><li><strong>Tulis atau ubah nama Anda</strong> di kolom di bawah panduan ini (jika undangan grup, ubah menjadi nama pribadi Anda).</li><li>Tekan <strong>Pilih</strong> pada barang yang ingin Anda berikan. Barang yang sudah dipilih tamu lain tidak bisa dipilih lagi.</li><li>Setelah memilih, tombol <strong>Shopee</strong> akan aktif—tekan untuk membelinya, lalu kirim ke <strong>alamat pengiriman</strong> di atas.</li><li>Salah pilih? Tekan <strong>Batalkan</strong> pada barang tersebut, kapan saja, dari perangkat mana pun.</li></ol>";
           w.querySelector(".addr").after(how);
-          if (!anon) {
-            const who = document.createElement("div");
-            who.className = "who";
-            who.innerHTML = "Atas nama <b></b>";
-            who.querySelector("b").textContent = g;
-            note.before(who);
-          }
+          const who = document.createElement("div");
+          who.className = "who";
+          who.textContent = "Atas nama (isi atau ubah dengan nama Anda):";
+          nin.before(who);
         }
         nin.addEventListener("change", () => {
           const v = nin.value.trim();
-          if (v) {
-            try {
-              localStorage.setItem("wl_name", v);
-            } catch (e) {}
-          }
+          try {
+            if (v) localStorage.setItem("wl_name", v);
+            else localStorage.removeItem("wl_name");
+          } catch (e) {}
           if (WL_API && w.classList.contains("on")) load();
         });
         function render() {
@@ -2688,10 +2689,8 @@
                 ? mine.includes(id)
                   ? "Pilihan Anda"
                   : left > 0
-                    ? q > 1
-                      ? "Tersisa " + left
-                      : "Tersedia"
-                    : "Sudah terpilih"
+                    ? "Tersedia"
+                    : "Tidak tersedia"
                 : "",
             ]
               .filter(Boolean)
@@ -2718,12 +2717,12 @@
               b.className = "bk m pick";
               if (mine.includes(id)) {
                 b.textContent = "Batalkan";
-                b.onclick = () => act("release", id);
+                b.onclick = () => act("release", id, b);
               } else if (left > 0) {
                 b.textContent = "Pilih";
-                b.onclick = () => act("claim", id);
+                b.onclick = () => act("claim", id, b);
               } else {
-                b.textContent = "Terpilih";
+                b.textContent = "Tidak tersedia";
                 b.disabled = true;
               }
               bx.appendChild(b);
@@ -2760,7 +2759,7 @@
           }
           render();
         }
-        async function act(action, id) {
+        async function act(action, id, btn) {
           if (busy) return;
           const g = gname();
           if (action === "claim" && !g) {
@@ -2770,6 +2769,10 @@
             return;
           }
           busy = true;
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Menyimpan\u2026";
+          }
           note.textContent = "Menyimpan\u2026";
           try {
             if (g) {
